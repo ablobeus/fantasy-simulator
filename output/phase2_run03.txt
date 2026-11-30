@@ -1,0 +1,148 @@
+Grid War Simulation - Phase 2 output file, run 3 of 10
+
+==============================================================================
+PART A - Phase 2 battle (Mountain Pass)
+==============================================================================
+Scenario : Mountain Pass - Narrow pass between mountains, frequent earthquakes
+Seed     : 3   (same seed = same battle)
+Kingdom  : 40 units | policies: Triage + Mana + Terrain
+           healing = Triage (most critical first)
+           mana    = Rationed (smart targets + refill)
+           moving  = Terrain-aware (avoids hazards)
+Horde    : 32 units | policies: Baseline (Phase 1)
+1 step = 1 battle minute. A row is printed every 10 minutes.
+
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+| Min  | K alive | K in queue | K died waiting | K avg mana% | K casters dry | K on hazard | K deaths | H alive | H deaths |
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+|   >> [min 2] ALIEN INVASION! A UFO appears over (6,13) - 0 units zapped
+|   >> [min 3] UFO beam at (10,13) - 0 units zapped
+|   >> [min 4] UFO beam at (10,17) - 0 units zapped
+|   >> [min 5] UFO beam at (8,19) - 2 units zapped, Horde Warrior#47 abducted
+|   >> [min 6] UFO beam at (5,19) - 3 units zapped
+|   >> [min 7] UFO beam at (2,21) - 0 units zapped
+|   >> [min 8] UFO beam at (1,22) - 1 units zapped
+|   >> [min 9] UFO beam at (1,21) - 1 units zapped, Horde Archer#63 abducted
+|   >> [min 10] UFO beam at (4,23) - 0 units zapped
+|   10 |      39 |          0 |              0 |        95.8 | 0/9           |           0 |        1 |      29 |        3 |
+|   >> [min 11] The UFO flew away
+|   20 |      34 |          0 |              0 |        62.5 | 2/8           |           0 |        6 |      21 |       11 |
+|   >> [min 22] Horde reinforcement +3
+|   >> [min 24] Horde reinforcement +6
+|   30 |      30 |          0 |              0 |        52.9 | 2/7           |           0 |       10 |      24 |       17 |
+|   >> [min 33] EARTHQUAKE at (7,22), 5 units hit
+|   40 |      24 |          0 |              0 |        63.4 | 0/7           |           0 |       16 |      21 |       20 |
+|   >> [min 45] Horde reinforcement +6
+|   >> [min 49] Ground at (7,22) settled
+|   50 |      21 |          0 |              0 |        71.0 | 1/6           |           0 |       19 |      24 |       23 |
+|   >> [min 58] EARTHQUAKE at (5,11), 3 units hit
+|   60 |      20 |          1 |              0 |        71.0 | 0/6           |           0 |       20 |      20 |       27 |
+|   >> [min 61] MANA STORM: regeneration x0.5
+|   >> [min 67] Horde reinforcement +5
+|   >> [min 68] Ground at (5,11) settled
+|   >> [min 70] EARTHQUAKE at (5,24), 0 units hit
+|   >> [min 70] Mana storm ended
+|   70 |      18 |          0 |              0 |        49.8 | 2/6           |           0 |       22 |      20 |       32 |
+|   >> [min 72] EARTHQUAKE at (6,9), 0 units hit
+|   >> [min 75] MANA STORM: regeneration x2.0
+|   >> [min 76] Kingdom reinforcement +5
+|   80 |      21 |          0 |              0 |        71.0 | 1/8           |           0 |       24 |      16 |       36 |
+|   >> [min 81] Ground at (5,24) settled
+|   >> [min 84] Mana storm ended
+|   >> [min 86] Kingdom reinforcement +6
+|   >> [min 89] Ground at (6,9) settled
+|   90 |      26 |          0 |              0 |        73.8 | 1/9           |           0 |       25 |      15 |       37 |
+|  100 |      26 |          2 |              0 |        59.7 | 2/9           |           0 |       25 |      11 |       41 |
+|   >> [min 108] EARTHQUAKE at (11,12), 2 units hit
+|   >> [min 110] Horde reinforcement +3
+|   >> [min 110] EARTHQUAKE at (13,12), 0 units hit
+|  110 |      26 |          0 |              0 |        68.0 | 1/9           |           0 |       25 |      13 |       42 |
+|   >> [min 119] Ground at (11,12) settled
+|  120 |      26 |          0 |              0 |        69.2 | 1/9           |           0 |       25 |       7 |       48 |
+|   >> [min 124] Ground at (13,12) settled
+|  130 |      26 |          0 |              0 |        65.9 | 3/9           |           0 |       25 |       2 |       53 |
+|  132 |      26 |          0 |              0 |        67.3 | 2/9           |           0 |       25 |       2 |       53 |
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+
+RESULT: The Kingdom captured the Horde camp at minute 132
+
+Table 1 - Losses
++----------+---------+------------+---------+-------+--------+--------+
+| Army     | Started | Reinforced | Fielded | Alive | Deaths | Loss % |
++----------+---------+------------+---------+-------+--------+--------+
+| Kingdom  |      40 |         11 |      51 |    26 |     25 |   49.0 |
+| Horde    |      32 |         23 |      55 |     2 |     53 |   96.4 |
++----------+---------+------------+---------+-------+--------+--------+
+
+Table 2 - Where the losses come from
++--------------------------+---------+---------------+-------+---------------+
+| Cause of death           | Kingdom | % of K deaths | Horde | % of H deaths |
++--------------------------+---------+---------------+-------+---------------+
+| Killed in combat         |      25 |        100.0% |    40 |         75.5% |
+| Friendly fire            |       0 |          0.0% |     1 |          1.9% |
+| Died waiting for healer  |       0 |          0.0% |     9 |         17.0% |
+| Killed by flood/quake    |       0 |          0.0% |     1 |          1.9% |
+| Killed by aliens         |       0 |          0.0% |     2 |          3.8% |
++--------------------------+---------+---------------+-------+---------------+
+
+Table 3 - Healer tent
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+| Army     | Healing order                   | Admitted | Returned | Heals | Longest queue | Avg wait (min) | Died waiting |
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+| Kingdom  | Triage (most critical first)    |       13 |       13 |    41 |             2 |            0.5 |            0 |
+| Horde    | FIFO (first come, first served) |       29 |       18 |    61 |             7 |           14.3 |            9 |
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+
+Table 4 - Mana (casters dry = half or more of the fighting casters cannot cast)
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+| Army     | Mana use                          | Casters dry at min | Biggest enemy wave | Friendly fire HP | Friendly fire deaths |
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+| Kingdom  | Rationed (smart targets + refill) | never              | +6 at min 24       |                0 |                    0 |
+| Horde    | Greedy (cast whenever possible)   |                 16 | +6 at min 86       |              393 |                    1 |
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+
+Table 5 - Floods and earthquakes
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+| Army     | Movement                       | Unit-minutes on hazard | HP lost to env. | Killed by flood/quake |
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+| Kingdom  | Terrain-aware (avoids hazards) |                      9 |             149 |                     0 |
+| Horde    | Direct (ignores hazards)       |                     39 |             180 |                     1 |
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+
+DIAGNOSIS (Kingdom)
+ 1. The Kingdom fielded 51 soldiers and lost 25 (49.0%). The Horde lost 96.4%.
+ 2. Died waiting in the healer tent: 0 (0.0% of deaths); longest queue 2. Source: the order in which healers treat patients.
+ 3. Own spells hit own soldiers for 0 HP (0 death(s)); casters never ran dry. Source: how mana is spent.
+ 4. Floods/quakes cost 149 HP and 0 death(s) over 9 unit-minutes on hazards. Source: how units move.
+
+PART B - This single battle, Phase 1 vs Phase 2 (Mountain Pass). One battle is noisy: see PART C for the reliable average.
++--------------------------+--------+---------+--------+---------------+--------------+------------------+----------------+--------------+
+| Kingdom policies         | Deaths | Fielded | Loss % | Improvement % | Died waiting | Friendly fire HP | Flood/quake HP | Result       |
++--------------------------+--------+---------+--------+---------------+--------------+------------------+----------------+--------------+
+| Baseline (Phase 1)       |     45 |      51 |   88.2 |           0.0 |            2 |              241 |            373 | Horde wins   |
+| Triage                   |     51 |      51 |  100.0 |         -13.3 |            1 |              117 |            414 | Horde wins   |
+| Mana                     |     32 |      51 |   62.7 |          28.9 |            0 |                0 |            326 | Kingdom wins |
+| Terrain                  |     44 |      54 |   81.5 |           7.7 |            0 |              283 |            346 | Kingdom wins |
+| Triage + Mana + Terrain  |     25 |      51 |   49.0 |          44.4 |            0 |                0 |            149 | Kingdom wins |
++--------------------------+--------+---------+--------+---------------+--------------+------------------+----------------+--------------+
+
+PART C - Every scenario, 3 battles each
+Campaign: all 5 scenarios x 3 battles each (seeds 3, 1003, 2003). Kingdom loss % for each policy set, averaged so one lucky battle cannot decide it.
++----------------+-----------------+----------+--------+-----------+-------------+---------------+
+| Scenario       | Baseline loss % | Triage % | Mana % | Terrain % | All three % | Improvement % |
++----------------+-----------------+----------+--------+-----------+-------------+---------------+
+| Open Field     |            60.1 |     55.1 |   40.1 |      59.4 |        31.9 |          47.0 |
+| River Valley   |            68.1 |     71.5 |   42.6 |      44.1 |        23.5 |          65.5 |
+| Mountain Pass  |            73.4 |     74.8 |   47.6 |      67.1 |        50.3 |          31.4 |
+| Siege          |            70.0 |     59.2 |   71.7 |      86.7 |        70.7 |          -1.0 |
+| Random         |            76.4 |     71.4 |   46.3 |      70.7 |        49.0 |          35.9 |
+| ALL (campaign) |            69.6 |     66.8 |   48.9 |      65.2 |        44.8 |          35.7 |
++----------------+-----------------+----------+--------+-----------+-------------+---------------+
+
+FACTOR IMPACT RANKING (each change applied alone, campaign totals)
+ 1. Mana rationing: 29.8% fewer losses
+ 2. Terrain-aware movement: 6.4% fewer losses
+ 3. Triage healing: 4.1% fewer losses
+ All three together: 35.7% fewer losses
+
+IMPROVEMENT FROM PHASE 1 TO PHASE 2 (campaign, seed 3): 35.7%

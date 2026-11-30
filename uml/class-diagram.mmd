@@ -1,0 +1,334 @@
+classDiagram
+    direction TB
+
+    class Main {
+        +main(String[] args)$
+    }
+    class Simulation {
+        -Scenario scenario
+        -long seed
+        -Grid grid
+        -Army kingdomArmy
+        -Army hordeArmy
+        -EventManager eventManager
+        -Random rng
+        -Random eventRng
+        -int step
+        -double manaMultiplier
+        -List~StepRecord~ history
+        +deepCopy(PolicySet) Simulation
+        +rollEvents()
+        +updateEvents()
+        +applyEnvironment()
+        +armiesAct()
+        +admitWounded()
+        +runHealing()
+        +bleedQueues()
+        +regenerateMana()
+        +removeDead()
+        +recordStep()
+        +checkEndConditions()
+        +advanceClock()
+        +runStep()
+        +applyDamage(Unit, Unit, int, DeathCause)
+    }
+    class ConsoleMenu {
+        -Scanner in
+        -boolean runToEnd
+        +askMode() int
+        +askScenario() Scenario
+        +askSeed() long
+        +pauseIfDue(Simulation)
+    }
+    class Config {
+        <<constants>>
+    }
+    class Scenario {
+        <<enumeration>>
+        OPEN_FIELD
+        RIVER_VALLEY
+        MOUNTAIN_PASS
+        SIEGE
+        RANDOM
+        +buildTerrain(Grid, Random)
+    }
+
+    class Grid {
+        -Cell[][] cells
+        +getCell(int, int) Cell
+        +neighbors(Cell) List~Cell~
+        +cellsInArea(int, int, int) List~Cell~
+        +place(Unit, Cell)
+        +move(Unit, Cell)
+        +remove(Unit)
+        +copyTerrain() Grid
+    }
+    class Cell {
+        -int row
+        -int col
+        -Terrain ground
+        -Terrain hazard
+        -Unit occupant
+        +isFree() boolean
+        +getMoveCost() int
+        +applyHazard(Terrain) boolean
+        +clearHazard(Terrain)
+    }
+    class Terrain {
+        <<enumeration>>
+        PLAIN
+        FOREST
+        MOUNTAIN
+        RIVER
+        CAMP
+        FLOODED
+        CRACKED
+    }
+    class Camp {
+        -int rowStart
+        -int colStart
+        +contains(int, int) boolean
+        +distanceTo(int, int) int
+    }
+
+    class Army {
+        -Side side
+        -List~Unit~ units
+        -Camp camp
+        -HealingPolicy healingPolicy
+        -ManaPolicy manaPolicy
+        -MovementPolicy movementPolicy
+        -ArmyStats stats
+        +act(Simulation)
+        +admitWounded(Simulation)
+        +runHealing(Simulation)
+        +bleedQueue(Simulation)
+        +regenerateMana(double)
+        +setPolicies(PolicySet)
+        +deepCopy() Army
+    }
+    class ArmyStats {
+        -int[] deaths
+        -int admissions
+        -int friendlyFireDamage
+        -int environmentDamage
+        +getLossPercent() double
+    }
+    class Side {
+        <<enumeration>>
+        KINGDOM
+        HORDE
+    }
+
+    class Unit {
+        <<abstract>>
+        -int id
+        -int hp
+        -int maxHp
+        -int defense
+        -UnitState state
+        +getTypeName() String*
+        +deepCopy() Unit*
+        +takeDamage(int)
+        +heal(int)
+        #basicStrike(Unit, Simulation)
+    }
+    class MagicUnit {
+        <<abstract>>
+        -int mana
+        -int maxMana
+        +spendMana(int)
+        +regenerateMana(int)
+        +isOutOfMana() boolean
+    }
+    class CombatCaster {
+        <<abstract>>
+        #getAttackSpells() Spell[]*
+        +canAttack(Unit, Simulation) boolean
+        +fight(Unit, Simulation)
+    }
+    class Warrior
+    class Archer
+    class Mage
+    class Sorcerer
+    class Healer
+
+    class Attacker {
+        <<interface>>
+        +canAttack(Unit, Simulation) boolean
+        +fight(Unit, Simulation)
+    }
+    class SpellCaster {
+        <<interface>>
+        +getMana() int
+        +spendMana(int)
+        +regenerateMana(int)
+        +getMainSpell() Spell
+    }
+    class Drawable {
+        <<interface>>
+        +getSpriteName() String
+        +getSymbol() char
+    }
+    class Copyable~T~ {
+        <<interface>>
+        +deepCopy() T
+    }
+
+    class Spell {
+        <<abstract>>
+        -int manaCost
+        -int range
+        +cast(MagicUnit, Unit, Simulation)*
+    }
+    class Fireball
+    class Meteor
+    class HealSpell
+
+    class HealingPolicy {
+        <<interface>>
+        +admit(Unit)
+        +nextPatient() Unit
+        +getDischargeRatio() double
+    }
+    class FifoHealing {
+        -ArrayDeque~Unit~ queue
+    }
+    class TriageHealing {
+        -PriorityQueue~Unit~ queue
+    }
+    class MostCriticalFirst {
+        +compare(Unit, Unit) int
+    }
+    class PathNode {
+        -int cost
+        -int row
+        -int col
+        +compareTo(PathNode) int
+    }
+    class ManaPolicy {
+        <<interface>>
+        +shouldCast(MagicUnit, Spell, Unit, Simulation) boolean
+        +shouldRecharge(MagicUnit) boolean
+    }
+    class GreedyMana
+    class RationedMana
+    class MovementPolicy {
+        <<interface>>
+        +nextStep(Unit, int, int, Simulation) Cell
+    }
+    class GridPathMovement {
+        <<abstract>>
+        #enterCost(Cell) int*
+    }
+    class DirectMovement
+    class TerrainAwareMovement
+    class PolicySet {
+        -boolean triage
+        -boolean rationedMana
+        -boolean terrainAware
+        +baseline() PolicySet$
+        +improved() PolicySet$
+    }
+
+    class WorldEvent {
+        <<abstract>>
+        -int remainingSteps
+        +trigger(Simulation) String*
+        +end(Simulation) String*
+        +onStep(Simulation)
+    }
+    class Reinforcement
+    class Earthquake
+    class Flood
+    class ManaStorm
+    class AlienInvasion {
+        -int ufoRow
+        -int ufoCol
+        +onStep(Simulation)
+    }
+    class ActionRecord {
+        -Kind kind
+        -int actorId
+        -int targetId
+        -int fromRow
+        -int toRow
+        -int amount
+    }
+    class EventManager {
+        -List~WorldEvent~ active
+        +rollEvents(Simulation)
+        +updateActive(Simulation)
+        +start(WorldEvent, Simulation)
+    }
+
+    class BattleReport
+    class FactorAnalysis
+    class OutputGenerator
+    class ReportWriter
+    class TextTable
+    class StepRecord
+    class ArmySnapshot
+
+    Main ..> Simulation : runs main loop
+    Main ..> ConsoleMenu
+    Main ..> BattleReport
+    Simulation *-- Grid
+    Simulation *-- "2" Army
+    Simulation *-- EventManager
+    Simulation --> Scenario
+    Simulation o-- StepRecord
+    Grid *-- Cell
+    Cell --> Terrain
+    Cell --> Unit : occupant
+    Army o-- Unit
+    Army --> Camp
+    Army *-- ArmyStats
+    Army --> Side
+    Army --> HealingPolicy
+    Army --> ManaPolicy
+    Army --> MovementPolicy
+    PolicySet ..> HealingPolicy : creates
+
+    Unit <|-- Warrior
+    Unit <|-- Archer
+    Unit <|-- MagicUnit
+    MagicUnit <|-- CombatCaster
+    MagicUnit <|-- Healer
+    CombatCaster <|-- Mage
+    CombatCaster <|-- Sorcerer
+    Drawable <|.. Unit
+    Copyable <|.. Unit
+    Copyable <|.. Army
+    SpellCaster <|.. MagicUnit
+    Attacker <|.. Warrior
+    Attacker <|.. Archer
+    Attacker <|.. CombatCaster
+    CombatCaster --> Spell
+    Spell <|-- Fireball
+    Spell <|-- Meteor
+    Spell <|-- HealSpell
+
+    HealingPolicy <|.. FifoHealing
+    HealingPolicy <|.. TriageHealing
+    TriageHealing --> MostCriticalFirst : sorts with
+    GridPathMovement ..> PathNode : PriorityQueue of
+    ManaPolicy <|.. GreedyMana
+    ManaPolicy <|.. RationedMana
+    MovementPolicy <|.. GridPathMovement
+    GridPathMovement <|-- DirectMovement
+    GridPathMovement <|-- TerrainAwareMovement
+
+    WorldEvent <|-- Reinforcement
+    WorldEvent <|-- Earthquake
+    WorldEvent <|-- Flood
+    WorldEvent <|-- ManaStorm
+    WorldEvent <|-- AlienInvasion
+    Simulation o-- ActionRecord : records for the GUI
+    EventManager o-- WorldEvent
+
+    BattleReport --> ReportWriter
+    BattleReport ..> TextTable
+    FactorAnalysis ..> Simulation : deep copies
+    OutputGenerator ..> FactorAnalysis
+    StepRecord *-- "2" ArmySnapshot

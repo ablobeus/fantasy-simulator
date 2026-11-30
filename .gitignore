@@ -1,0 +1,5 @@
+target/
+out-gui/
+*.class
+.DS_Store
+Thumbs.db

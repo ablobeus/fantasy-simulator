@@ -1,0 +1,143 @@
+==============================================================================
+PHASE 1 - PROBLEM SIMULATION
+==============================================================================
+Scenario : River Valley - A river crosses the middle and floods often
+Seed     : 87   (same seed = same battle)
+Kingdom  : 40 units | policies: Baseline (Phase 1)
+           healing = FIFO (first come, first served)
+           mana    = Greedy (cast whenever possible)
+           moving  = Direct (ignores hazards)
+Horde    : 32 units | policies: Baseline (Phase 1)
+1 step = 1 battle minute. A row is printed every 10 minutes.
+
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+| Min  | K alive | K in queue | K died waiting | K avg mana% | K casters dry | K on hazard | K deaths | H alive | H deaths |
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+|   >> [min 2] FLOOD at river (17,15), radius 3
+|   10 |      37 |          0 |              0 |        53.8 | 1/9           |           9 |        3 |      27 |        5 |
+|   >> [min 13] FLOOD at river (17,16), radius 2
+|   >> [min 15] Flood at (17,15) receded
+|   20 |      34 |          0 |              0 |        20.9 | 5/7           |           0 |        6 |      20 |       12 |
+|   >> [min 24] Flood at (17,16) receded
+|   >> [min 30] Horde reinforcement +4
+|   30 |      34 |          0 |              0 |        29.6 | 1/7           |           0 |        6 |      20 |       16 |
+|   40 |      34 |          3 |              0 |        28.7 | 3/7           |           0 |        6 |      16 |       20 |
+|   >> [min 50] Kingdom reinforcement +4
+|   50 |      35 |          9 |              1 |        35.2 | 1/6           |           0 |        9 |      15 |       21 |
+|   >> [min 54] Kingdom reinforcement +5
+|   >> [min 60] Horde reinforcement +4
+|   60 |      39 |         10 |              2 |        54.5 | 0/8           |           0 |       10 |      13 |       27 |
+|   >> [min 69] Horde reinforcement +6
+|   70 |      35 |          5 |              5 |        61.0 | 0/7           |           0 |       14 |      17 |       29 |
+|   >> [min 71] FLOOD at river (10,14), radius 3
+|   >> [min 75] Horde reinforcement +4
+|   80 |      32 |          4 |              7 |        54.7 | 0/6           |           6 |       17 |      19 |       31 |
+|   >> [min 81] Flood at (10,14) receded
+|   90 |      32 |          0 |              7 |        46.8 | 1/6           |           0 |       17 |      11 |       39 |
+|  100 |      32 |          3 |              7 |        55.3 | 0/6           |           0 |       17 |       8 |       42 |
+|   >> [min 102] FLOOD at river (7,16), radius 3
+|   >> [min 107] MANA STORM: regeneration x0.5
+|   >> [min 108] EARTHQUAKE at (6,25), 6 units hit
+|  110 |      26 |          6 |             11 |        68.3 | 0/4           |           8 |       23 |       7 |       43 |
+|   >> [min 112] Horde reinforcement +3
+|   >> [min 116] Flood at (7,16) receded
+|   >> [min 116] Mana storm ended
+|  120 |      23 |          6 |             11 |        55.0 | 1/4           |           2 |       26 |       7 |       46 |
+|   >> [min 124] Ground at (6,25) settled
+|  130 |      22 |          7 |             12 |        59.0 | 1/4           |           0 |       27 |       6 |       47 |
+|   >> [min 137] FLOOD at river (5,16), radius 3
+|   >> [min 138] Horde reinforcement +6
+|   >> [min 139] Horde reinforcement +3
+|  140 |      21 |          7 |             13 |        74.5 | 0/4           |           2 |       28 |      14 |       48 |
+|   >> [min 150] FLOOD at river (10,14), radius 2
+|   >> [min 150] Flood at (5,16) receded
+|  150 |      14 |          5 |             14 |        94.5 | 0/2           |           0 |       35 |      14 |       48 |
+|   >> [min 155] FLOOD at river (9,16), radius 3
+|   >> [min 156] MANA STORM: regeneration x0.5
+|   >> [min 160] FLOOD at river (11,14), radius 2
+|  160 |      14 |          2 |             14 |        70.5 | 0/2           |           1 |       35 |      13 |       49 |
+|   >> [min 164] Flood at (10,14) receded
+|   >> [min 165] Mana storm ended
+|   >> [min 168] Flood at (9,16) receded
+|   >> [min 170] Flood at (11,14) receded
+|  170 |      12 |          1 |             14 |       100.0 | 0/1           |           0 |       37 |      13 |       49 |
+|   >> [min 171] Horde reinforcement +5
+|  180 |      11 |          2 |             15 |        10.0 | 1/1           |           0 |       38 |      16 |       51 |
+|   >> [min 184] Horde reinforcement +6
+|  190 |      11 |          2 |             15 |        20.0 | 0/1           |           0 |       38 |      22 |       51 |
+|   >> [min 194] Kingdom reinforcement +5
+|  200 |      15 |          0 |             15 |        77.0 | 0/3           |           0 |       39 |      22 |       51 |
+|  210 |      14 |          1 |             15 |        27.7 | 2/3           |           0 |       40 |      18 |       55 |
+|  220 |      11 |          0 |             15 |        39.0 | 0/1           |           0 |       43 |      16 |       57 |
+|   >> [min 227] Horde reinforcement +6
+|  230 |      11 |          1 |             15 |         9.0 | 1/1           |           0 |       43 |      20 |       59 |
+|  240 |      11 |          0 |             15 |        19.0 | 1/1           |           0 |       43 |      20 |       59 |
+|   >> [min 241] FLOOD at river (0,14), radius 3
+|   >> [min 243] Horde reinforcement +3
+|   >> [min 250] Flood at (0,14) receded
+|  250 |       7 |          0 |             15 |        37.0 | 0/1           |           0 |       47 |      22 |       60 |
+|   >> [min 251] MANA STORM: regeneration x0.5
+|   >> [min 260] Mana storm ended
+|  260 |       6 |          1 |             15 |         0.0 | 0/0           |           0 |       48 |      20 |       62 |
+|   >> [min 261] Horde reinforcement +3
+|   >> [min 265] MANA STORM: regeneration x2.0
+|  270 |       4 |          0 |             15 |         0.0 | 0/0           |           0 |       50 |      21 |       64 |
+|   >> [min 274] FLOOD at river (18,15), radius 3
+|   >> [min 274] Mana storm ended
+|  280 |       1 |          1 |             15 |         0.0 | 0/0           |           0 |       53 |      21 |       64 |
+|   >> [min 283] Flood at (18,15) receded
+|   >> [min 287] FLOOD at river (19,16), radius 2
+|  290 |       1 |          1 |             15 |         0.0 | 0/0           |           0 |       53 |      21 |       64 |
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+
+RESULT: The Kingdom army was destroyed at minute 297
+
+Table 1 - Losses
++----------+---------+------------+---------+-------+--------+--------+
+| Army     | Started | Reinforced | Fielded | Alive | Deaths | Loss % |
++----------+---------+------------+---------+-------+--------+--------+
+| Kingdom  |      40 |         14 |      54 |     0 |     54 |  100.0 |
+| Horde    |      32 |         53 |      85 |    21 |     64 |   75.3 |
++----------+---------+------------+---------+-------+--------+--------+
+
+Table 2 - Where the losses come from
++--------------------------+---------+---------------+-------+---------------+
+| Cause of death           | Kingdom | % of K deaths | Horde | % of H deaths |
++--------------------------+---------+---------------+-------+---------------+
+| Killed in combat         |      32 |         59.3% |    54 |         84.4% |
+| Friendly fire            |       1 |          1.9% |     1 |          1.6% |
+| Died waiting for healer  |      15 |         27.8% |     9 |         14.1% |
+| Killed by flood/quake    |       6 |         11.1% |     0 |          0.0% |
+| Killed by aliens         |       0 |          0.0% |     0 |          0.0% |
++--------------------------+---------+---------------+-------+---------------+
+
+Table 3 - Healer tent
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+| Army     | Healing order                   | Admitted | Returned | Heals | Longest queue | Avg wait (min) | Died waiting |
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+| Kingdom  | FIFO (first come, first served) |       63 |       48 |   185 |            10 |           14.5 |           15 |
+| Horde    | FIFO (first come, first served) |       47 |       34 |    46 |             9 |           36.8 |            9 |
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+
+Table 4 - Mana (casters dry = half or more of the fighting casters cannot cast)
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+| Army     | Mana use                          | Casters dry at min | Biggest enemy wave | Friendly fire HP | Friendly fire deaths |
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+| Kingdom  | Greedy (cast whenever possible)   |                 15 | +6 at min 69       |              231 |                    1 |
+| Horde    | Greedy (cast whenever possible)   |                 11 | +5 at min 54       |              575 |                    1 |
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+
+Table 5 - Floods and earthquakes
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+| Army     | Movement                       | Unit-minutes on hazard | HP lost to env. | Killed by flood/quake |
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+| Kingdom  | Direct (ignores hazards)       |                    252 |             924 |                     6 |
+| Horde    | Direct (ignores hazards)       |                    112 |             362 |                     0 |
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+
+DIAGNOSIS (Kingdom)
+ 1. The Kingdom fielded 54 soldiers and lost 54 (100.0%). The Horde lost 75.3%.
+ 2. Died waiting in the healer tent: 15 (27.8% of deaths); longest queue 10. Source: the order in which healers treat patients.
+ 3. Own spells hit own soldiers for 231 HP (1 death(s)); casters ran dry at minute 15. Source: how mana is spent.
+ 4. Floods/quakes cost 924 HP and 6 death(s) over 252 unit-minutes on hazards. Source: how units move.
+

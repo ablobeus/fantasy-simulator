@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Console simulation",
+      "request": "launch",
+      "mainClass": "war.sim.Main",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "GUI",
+      "request": "launch",
+      "mainClass": "war.gui.Launcher",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

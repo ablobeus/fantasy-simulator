@@ -1,0 +1,101 @@
+==============================================================================
+PHASE 2 - PROBLEM SOLVING
+==============================================================================
+Scenario : River Valley - A river crosses the middle and floods often
+Seed     : 87   (same seed = same battle)
+Kingdom  : 40 units | policies: Triage + Mana + Terrain
+           healing = Triage (most critical first)
+           mana    = Rationed (smart targets + refill)
+           moving  = Terrain-aware (avoids hazards)
+Horde    : 32 units | policies: Baseline (Phase 1)
+1 step = 1 battle minute. A row is printed every 10 minutes.
+
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+| Min  | K alive | K in queue | K died waiting | K avg mana% | K casters dry | K on hazard | K deaths | H alive | H deaths |
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+|   >> [min 2] FLOOD at river (17,15), radius 3
+|   10 |      36 |          0 |              0 |        83.3 | 0/8           |           0 |        4 |      31 |        1 |
+|   >> [min 13] FLOOD at river (17,16), radius 2
+|   >> [min 15] Flood at (17,15) receded
+|   20 |      32 |          0 |              0 |        37.5 | 3/6           |           0 |        8 |      19 |       13 |
+|   >> [min 24] Flood at (17,16) receded
+|   >> [min 30] Horde reinforcement +4
+|   30 |      32 |          0 |              0 |        35.7 | 1/6           |           0 |        8 |      19 |       17 |
+|   40 |      32 |          0 |              0 |        50.5 | 1/6           |           0 |        8 |      12 |       24 |
+|   >> [min 50] Kingdom reinforcement +4
+|   50 |      36 |          0 |              0 |        69.5 | 1/6           |           0 |        8 |       8 |       28 |
+|   >> [min 54] Kingdom reinforcement +5
+|   >> [min 60] Horde reinforcement +4
+|   60 |      41 |          0 |              0 |        83.8 | 0/8           |           0 |        8 |       7 |       33 |
+|   >> [min 69] Horde reinforcement +6
+|   70 |      40 |          0 |              0 |        95.8 | 0/8           |           0 |        9 |       9 |       37 |
+|   >> [min 71] FLOOD at river (10,14), radius 3
+|   >> [min 75] Horde reinforcement +4
+|   80 |      36 |          0 |              0 |        95.0 | 0/8           |           0 |       13 |      10 |       40 |
+|   >> [min 81] Flood at (10,14) receded
+|   90 |      36 |          0 |              0 |        93.8 | 0/8           |           0 |       13 |       5 |       45 |
++------+---------+------------+----------------+-------------+---------------+-------------+----------+---------+----------+
+
+RESULT: The Kingdom captured the Horde camp at minute 96
+
+Table 1 - Losses
++----------+---------+------------+---------+-------+--------+--------+
+| Army     | Started | Reinforced | Fielded | Alive | Deaths | Loss % |
++----------+---------+------------+---------+-------+--------+--------+
+| Kingdom  |      40 |          9 |      49 |    36 |     13 |   26.5 |
+| Horde    |      32 |         18 |      50 |     4 |     46 |   92.0 |
++----------+---------+------------+---------+-------+--------+--------+
+
+Table 2 - Where the losses come from
++--------------------------+---------+---------------+-------+---------------+
+| Cause of death           | Kingdom | % of K deaths | Horde | % of H deaths |
++--------------------------+---------+---------------+-------+---------------+
+| Killed in combat         |      13 |        100.0% |    35 |         76.1% |
+| Friendly fire            |       0 |          0.0% |     0 |          0.0% |
+| Died waiting for healer  |       0 |          0.0% |    11 |         23.9% |
+| Killed by flood/quake    |       0 |          0.0% |     0 |          0.0% |
+| Killed by aliens         |       0 |          0.0% |     0 |          0.0% |
++--------------------------+---------+---------------+-------+---------------+
+
+Table 3 - Healer tent
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+| Army     | Healing order                   | Admitted | Returned | Heals | Longest queue | Avg wait (min) | Died waiting |
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+| Kingdom  | Triage (most critical first)    |       12 |       12 |    37 |             2 |            0.6 |            0 |
+| Horde    | FIFO (first come, first served) |       23 |        8 |    24 |             6 |           14.3 |           11 |
++----------+---------------------------------+----------+----------+-------+---------------+----------------+--------------+
+
+Table 4 - Mana (casters dry = half or more of the fighting casters cannot cast)
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+| Army     | Mana use                          | Casters dry at min | Biggest enemy wave | Friendly fire HP | Friendly fire deaths |
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+| Kingdom  | Rationed (smart targets + refill) |                 17 | +6 at min 69       |                0 |                    0 |
+| Horde    | Greedy (cast whenever possible)   |                 12 | +5 at min 54       |              116 |                    0 |
++----------+-----------------------------------+--------------------+--------------------+------------------+----------------------+
+
+Table 5 - Floods and earthquakes
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+| Army     | Movement                       | Unit-minutes on hazard | HP lost to env. | Killed by flood/quake |
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+| Kingdom  | Terrain-aware (avoids hazards) |                     24 |              82 |                     0 |
+| Horde    | Direct (ignores hazards)       |                     30 |              98 |                     0 |
++----------+--------------------------------+------------------------+-----------------+-----------------------+
+
+DIAGNOSIS (Kingdom)
+ 1. The Kingdom fielded 49 soldiers and lost 13 (26.5%). The Horde lost 92.0%.
+ 2. Died waiting in the healer tent: 0 (0.0% of deaths); longest queue 2. Source: the order in which healers treat patients.
+ 3. Own spells hit own soldiers for 0 HP (0 death(s)); casters ran dry at minute 17. Source: how mana is spent.
+ 4. Floods/quakes cost 82 HP and 0 death(s) over 24 unit-minutes on hazards. Source: how units move.
+
+Same start, each policy change alone and together
++--------------------------+--------+---------+--------+---------------+--------------+------------------+----------------+--------------+
+| Kingdom policies         | Deaths | Fielded | Loss % | Improvement % | Died waiting | Friendly fire HP | Flood/quake HP | Result       |
++--------------------------+--------+---------+--------+---------------+--------------+------------------+----------------+--------------+
+| Baseline (Phase 1)       |     54 |      54 |  100.0 |           0.0 |           15 |              231 |            924 | Horde wins   |
+| Triage                   |     45 |      54 |   83.3 |          16.7 |            6 |              297 |            537 | Horde wins   |
+| Mana                     |     15 |      49 |   30.6 |          69.4 |            1 |                0 |            428 | Kingdom wins |
+| Terrain                  |     19 |      49 |   38.8 |          61.2 |            3 |              246 |             52 | Kingdom wins |
+| Triage + Mana + Terrain  |     13 |      49 |   26.5 |          73.5 |            0 |                0 |             82 | Kingdom wins |
++--------------------------+--------+---------+--------+---------------+--------------+------------------+----------------+--------------+
+
+IMPROVEMENT: Kingdom losses 100.0% -> 26.5% = 73.5% better

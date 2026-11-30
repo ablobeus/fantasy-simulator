@@ -1,0 +1,492 @@
+/*
+ * Grid War - dark fantasy game theme.
+ * Kingdom = blue, Horde = red, accents = gold.
+ * Author: Engineer 4
+ */
+
+/* ---------- Base ---------- */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial";
+    -fx-font-size: 13px;
+    -fx-background-color: #0f1220;
+    -kingdom: #4f8cff;
+    -horde: #ff5a4f;
+    -gold: #ffc65c;
+    -panel: #181c2e;
+    -panel-border: #2a3150;
+    -text: #e6eaf5;
+    -muted: #8a93b5;
+}
+
+.label {
+    -fx-text-fill: -text;
+}
+
+.muted {
+    -fx-text-fill: -muted;
+}
+
+/* ---------- Buttons ---------- */
+.button, .toggle-button {
+    -fx-background-color: #262d4a;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-text-fill: -text;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover, .toggle-button:hover {
+    -fx-background-color: #343d66;
+}
+
+.button:pressed {
+    -fx-background-color: #1c2240;
+}
+
+.button:focused, .toggle-button:focused {
+    -fx-background-insets: 0;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to bottom, #ffdd8f, #f0a530);
+    -fx-text-fill: #2b1700;
+    -fx-font-size: 16px;
+    -fx-padding: 10 34 10 34;
+    -fx-background-radius: 26;
+    -fx-effect: dropshadow(gaussian, rgba(255, 170, 60, 0.55), 18, 0.2, 0, 0);
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #ffe8b0, #ffb84a);
+}
+
+.big-button {
+    -fx-font-size: 18px;
+    -fx-padding: 12 48 12 48;
+}
+
+.ghost-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #3d4675;
+    -fx-border-radius: 8;
+    -fx-text-fill: #b8c0e0;
+}
+
+.ghost-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+}
+
+.play-button {
+    -fx-background-color: linear-gradient(to bottom, #49d18a, #24985a);
+    -fx-text-fill: #04210f;
+    -fx-min-width: 96;
+}
+
+.play-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #6be3a3, #2db36b);
+}
+
+.policy-toggle {
+    -fx-background-color: #232a45;
+    -fx-text-fill: #9aa3c7;
+    -fx-background-radius: 16;
+    -fx-padding: 5 14 5 14;
+}
+
+.policy-toggle:selected {
+    -fx-background-color: linear-gradient(to bottom, #3fcf8e, #239a62);
+    -fx-text-fill: #03210f;
+}
+
+.event-button {
+    -fx-font-size: 12px;
+    -fx-padding: 5 10 5 10;
+}
+
+.event-quake {
+    -fx-background-color: #5a3a1e;
+}
+
+.event-flood {
+    -fx-background-color: #1e4a7a;
+}
+
+.event-kingdom {
+    -fx-background-color: #24407e;
+}
+
+.event-horde {
+    -fx-background-color: #7a2a26;
+}
+
+.event-alien {
+    -fx-background-color: #1f6b3a;
+}
+
+.event-alien:hover {
+    -fx-background-color: #2a8a4c;
+}
+
+.event-quake:hover {
+    -fx-background-color: #74502c;
+}
+
+.event-flood:hover {
+    -fx-background-color: #2a619c;
+}
+
+.event-kingdom:hover {
+    -fx-background-color: #3156a3;
+}
+
+.event-horde:hover {
+    -fx-background-color: #9a3832;
+}
+
+/* ---------- Start screen ---------- */
+.start-screen {
+    -fx-background-color: radial-gradient(center 50% 35%, radius 80%, #2d2458 0%, #161a33 45%, #0b0d17 100%);
+}
+
+.game-title {
+    -fx-font-size: 72px;
+    -fx-font-weight: bold;
+    -fx-text-fill: linear-gradient(to bottom, #fff1c4 0%, #ffc65c 55%, #d9822b 100%);
+    -fx-effect: dropshadow(gaussian, rgba(255, 170, 60, 0.65), 30, 0.25, 0, 0);
+}
+
+.game-subtitle {
+    -fx-font-size: 20px;
+    -fx-text-fill: #c9b8ff;
+    -fx-effect: dropshadow(gaussian, rgba(140, 100, 255, 0.7), 14, 0.2, 0, 0);
+}
+
+.versus {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0.4, 0, 2);
+}
+
+.section-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -muted;
+}
+
+.scenario-card {
+    -fx-background-color: rgba(30, 35, 60, 0.85);
+    -fx-background-radius: 12;
+    -fx-border-color: #333b62;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+
+.scenario-card:hover {
+    -fx-background-color: rgba(45, 52, 90, 0.95);
+    -fx-border-color: #5a66a8;
+}
+
+.scenario-card:selected {
+    -fx-background-color: linear-gradient(to bottom, rgba(255, 198, 92, 0.25), rgba(30, 35, 60, 0.95));
+    -fx-border-color: -gold;
+    -fx-effect: dropshadow(gaussian, rgba(255, 198, 92, 0.45), 16, 0.2, 0, 0);
+}
+
+.mode-card {
+    -fx-background-color: rgba(30, 35, 60, 0.85);
+    -fx-background-radius: 10;
+    -fx-border-color: #333b62;
+    -fx-border-radius: 10;
+    -fx-text-fill: -text;
+    -fx-font-size: 13px;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+
+.mode-card:hover {
+    -fx-border-color: #5a66a8;
+}
+
+.mode-card:selected {
+    -fx-background-color: linear-gradient(to bottom, #3a6bd6, #2a4a99);
+    -fx-border-color: #8fb4ff;
+}
+
+.footer {
+    -fx-font-size: 11px;
+    -fx-text-fill: #59618a;
+}
+
+/* ---------- Inputs ---------- */
+.text-field {
+    -fx-background-color: #1d2340;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #333b62;
+    -fx-border-radius: 8;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: #6d76a0;
+    -fx-padding: 7 10 7 10;
+}
+
+.text-field:focused {
+    -fx-border-color: -gold;
+}
+
+.slider .track {
+    -fx-background-color: #2a3150;
+    -fx-background-radius: 4;
+}
+
+.slider .thumb {
+    -fx-background-color: -gold;
+    -fx-background-radius: 10;
+    -fx-padding: 7;
+}
+
+/* ---------- Battle screen panels ---------- */
+.battle-screen {
+    -fx-background-color: linear-gradient(to bottom, #12162a, #0b0d17);
+}
+
+.panel {
+    -fx-background-color: -panel;
+    -fx-background-radius: 12;
+    -fx-border-color: -panel-border;
+    -fx-border-radius: 12;
+    -fx-padding: 10;
+}
+
+.board-frame {
+    -fx-background-color: #0b0d17;
+    -fx-background-radius: 10;
+    -fx-border-color: #3a4270;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-padding: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 22, 0.2, 0, 6);
+}
+
+/* Top HUD */
+.hud {
+    -fx-background-color: linear-gradient(to right, rgba(79, 140, 255, 0.25), #181c2e 30%, #181c2e 70%, rgba(255, 90, 79, 0.25));
+    -fx-background-radius: 12;
+    -fx-border-color: -panel-border;
+    -fx-border-radius: 12;
+    -fx-padding: 8 16 8 16;
+}
+
+.hud-army-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.hud-count {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.hud-minute {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gold;
+}
+
+.hud-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+}
+
+.phase-tag {
+    -fx-background-color: #2a3150;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.kingdom-text {
+    -fx-text-fill: #7fb0ff;
+}
+
+.horde-text {
+    -fx-text-fill: #ff8a80;
+}
+
+/* Army cards */
+.army-card-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.stat-name {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+}
+
+.stat-value {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.stat-bad {
+    -fx-text-fill: #ff7a70;
+}
+
+.progress-bar {
+    -fx-pref-height: 10;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #262c47;
+    -fx-background-radius: 5;
+    -fx-background-insets: 0;
+}
+
+.progress-bar > .bar {
+    -fx-background-radius: 5;
+    -fx-background-insets: 0;
+    -fx-padding: 0.4em;
+}
+
+.kingdom-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #2f6fe8, #7fb0ff);
+}
+
+.horde-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #d8392f, #ff8a80);
+}
+
+.mana-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #7b4dff, #c6a8ff);
+}
+
+/* Chart */
+.chart {
+    -fx-padding: 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: #12162a;
+}
+
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: #232945;
+}
+
+.chart-alternative-row-fill {
+    -fx-fill: transparent;
+}
+
+.axis {
+    -fx-tick-label-fill: #7b84a8;
+    -fx-tick-label-font-size: 10px;
+}
+
+.axis-label {
+    -fx-text-fill: #7b84a8;
+}
+
+.default-color0.chart-series-line {
+    -fx-stroke: #4f8cff;
+    -fx-stroke-width: 2.5px;
+}
+
+.default-color1.chart-series-line {
+    -fx-stroke: #ff5a4f;
+    -fx-stroke-width: 2.5px;
+}
+
+/* Battle feed */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #c9d1e6;
+    -fx-font-size: 12px;
+    -fx-padding: 3 4 3 4;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #343d66;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+}
+
+/* Board overlays */
+.tent-label {
+    -fx-background-color: rgba(10, 12, 24, 0.85);
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 1 6 1 6;
+}
+
+.toast {
+    -fx-background-color: rgba(10, 12, 24, 0.85);
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-width: 2;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 22 6 22;
+}
+
+.result-overlay {
+    -fx-background-color: rgba(5, 6, 14, 0.78);
+    -fx-background-radius: 8;
+}
+
+.result-title {
+    -fx-font-size: 64px;
+    -fx-font-weight: bold;
+}
+
+.result-victory {
+    -fx-text-fill: linear-gradient(to bottom, #fff1c4, #ffc65c 60%, #d9822b);
+    -fx-effect: dropshadow(gaussian, rgba(255, 180, 60, 0.7), 30, 0.3, 0, 0);
+}
+
+.result-defeat {
+    -fx-text-fill: linear-gradient(to bottom, #ffb3ad, #ff5a4f 60%, #a32019);
+    -fx-effect: dropshadow(gaussian, rgba(255, 70, 60, 0.7), 30, 0.3, 0, 0);
+}
+
+.result-draw {
+    -fx-text-fill: #c9d1e6;
+    -fx-effect: dropshadow(gaussian, rgba(200, 210, 255, 0.5), 24, 0.3, 0, 0);
+}
+
+.result-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #c9d1e6;
+}
