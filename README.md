@@ -1,4 +1,4 @@
-#  Grid War Simulation (Swords & Magic)
+#  Fantasy Simulator (Swords & Magic)
 
 A Java simulation of a grid-based war between the **Kingdom** and the **Horde**.
 
